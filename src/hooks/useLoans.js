@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo } from 'react'
-import { getLoans, addLoan, updateLoan, deleteLoan, calculateStats, initializeStorage } from '../utils/storage'
+import { getLoans, addLoan, calculateStats, initializeStorage } from '../utils/storage'
 import { loansData } from '../data/mockData'
 
 export const useLoans = () => {
@@ -21,27 +21,8 @@ export const useLoans = () => {
 
   const createLoan = (loanData) => {
     const newLoan = addLoan(loanData)
-    if (newLoan) {
-      loadData()
-      return newLoan
-    }
-    return null
-  }
-
-  const modifyLoan = (loanId, updates) => {
-    const success = updateLoan(loanId, updates)
-    if (success) {
-      loadData()
-    }
-    return success
-  }
-
-  const removeLoan = (loanId) => {
-    const success = deleteLoan(loanId)
-    if (success) {
-      loadData()
-    }
-    return success
+    loadData()
+    return newLoan
   }
 
   return {
@@ -49,8 +30,5 @@ export const useLoans = () => {
     stats,
     loading,
     createLoan,
-    updateLoan: modifyLoan,
-    deleteLoan: removeLoan,
-    reloadData: loadData,
   }
 }

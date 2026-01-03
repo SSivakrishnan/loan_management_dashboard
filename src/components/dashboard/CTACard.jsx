@@ -18,7 +18,7 @@ const CTACard = () => {
         </h2>
         <Button
           variant="secondary"
-          className="mt-4  text-white hover:bg-gray-800 border-0"
+          className="mt-4 bg-gray-800 text-white hover:bg-gray-800 border-0"
           icon
           onClick={() => navigate('/create-loan')}
         >
